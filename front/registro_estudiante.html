@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<!-- Título de la página -->
+<title>Registro Estudiante</title>
+
+<link rel="stylesheet" href="../css/registro.css">
+
+</head>
+
+<body>
+<!-- Menú de navegación -->
+<nav>
+<ul>
+<li><a href="index.html">Ejemplo 1</a></li>
+<li><a href="producto.html">Ejemplo 2</a></li>
+<li><a href="registro_estudiante.html">Ejemplo 3</a></li>
+</ul>
+</nav>
+
+<!-- Campo para escribir nombre -->
+<input type="text" id="nombre" placeholder="Nombre">
+
+<!-- Botón para guardar -->
+<button onclick="guardar()">Guardar</button>
+
+<!-- Área para mostrar mensaje -->
+<p id="mensaje"></p>
+
+<script>
+
+/* Función para enviar datos al servidor */
+async function guardar(){
+
+    /* Obtener valor del input */
+    let nombre = document.getElementById("nombre").value;
+
+    /* Enviar datos al archivo PHP */
+    let response = await fetch("../backend/registro.php",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/x-www-form-urlencoded"
+        },
+        body:"nombre=" + nombre
+    });
+
+    /* Recibir respuesta en texto */
+    let data = await response.text();
+
+    /* Mostrar mensaje */
+    document.getElementById("mensaje").innerHTML = data;
+
+}
+
+</script>
+
+</body>
+</html>

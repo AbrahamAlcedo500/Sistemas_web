@@ -1,0 +1,80 @@
+/* ====== ESTILO GENERAL ====== */
+body{
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+/* ====== NAVBAR ====== */
+nav{
+    background-color: #333;
+    padding: 15px;
+}
+
+nav ul{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav li{
+    display: inline;
+    margin: 0 15px;
+}
+
+nav a{
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+nav a:hover{
+    color: yellow;
+}
+
+/* ====== BOTONES ====== */
+button{
+    margin: 10px;
+    padding: 10px 15px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover{
+    background-color: #0056b3;
+}
+
+/* ====== SECCIONES ====== */
+h3{
+    margin-top: 25px;
+}
+
+/* ====== PRODUCTOS Y CARRITO ====== */
+#resultado, #carrito{
+    background-color: white;
+    width: 60%;
+    margin: 10px auto;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    text-align: left;
+}
+
+/* ====== TOTAL ====== */
+#total{
+    font-weight: bold;
+    color: green;
+}
+
+/* ====== MENSAJE ====== */
+#mensaje{
+    margin-top: 15px;
+    font-weight: bold;
+    color: darkblue;
+}

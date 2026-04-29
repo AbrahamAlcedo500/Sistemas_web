@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<!-- Título -->
+<title>Carrito de Compras</title>
+<link rel="stylesheet" href="../css/producto.css">
+</head>
+
+<body>
+<!-- Menú -->
+<nav>
+<ul>
+<li><a href="index.html">Ejemplo 1</a></li>
+<li><a href="producto.html">Ejemplo 2</a></li>
+<li><a href="registro_estudiante.html">Ejemplo 3</a></li>
+</ul>
+</nav>
+
+<!-- Botón para mostrar productos -->
+<button onclick="verProducto()">Ver Productos</button>
+
+<!-- Productos -->
+<h3>Productos</h3>
+<div id="resultado"></div>
+
+<!-- Carrito -->
+<h3>Carrito</h3>
+<div id="carrito"></div>
+
+<!-- Total -->
+<h3>Total: <span id="total">$0</span></h3>
+
+<!-- Botón pagar -->
+<button onclick="pagar()">Pagar</button>
+
+<!-- Mensaje -->
+<p id="mensaje"></p>
+
+<script>
+
+/* Mostrar productos */
+async function verProducto(){
+
+    let response = await fetch("../backend/producto.php");
+
+    let data = await response.text();
+
+    document.getElementById("resultado").innerHTML = data;
+
+}
+
+/* Agregar producto al carrito */
+async function agregar(nombre,precio){
+
+    let response = await fetch("../backend/producto.php",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/x-www-form-urlencoded"
+        },
+        body:"accion=agregar&nombre=" + nombre + "&precio=" + precio
+    });
+
+    let data = await response.json();
+
+    document.getElementById("carrito").innerHTML = data.lista;
+
+    document.getElementById("total").innerHTML = "$" + data.total;
+
+}
+
+/* Pagar carrito */
+async function pagar(){
+
+    let response = await fetch("../backend/producto.php",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/x-www-form-urlencoded"
+        },
+        body:"accion=pagar"
+    });
+
+    let data = await response.text();
+
+    document.getElementById("mensaje").innerHTML = data;
+
+    document.getElementById("carrito").innerHTML = "";
+
+    document.getElementById("total").innerHTML = "$0";
+
+}
+
+</script>
+
+</body>
+</html>
